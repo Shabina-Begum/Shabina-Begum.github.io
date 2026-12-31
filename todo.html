@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>To-Do App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>My To-Do App</h1>
+    <input id="task" placeholder="Enter task">
+    <button onclick="addTask()">Add</button>
+    <ul id="list"></ul>
+        <script>
+    function addTask() {
+        let task = document.getElementById("task").value;
+        let li = document.createElement("li");
+        li.innerText = task;
+        document.getElementById("list").appendChild(li);
+        document.getElementById("task").value = "";
+    }
+    </script>
+</body>
+</html>
