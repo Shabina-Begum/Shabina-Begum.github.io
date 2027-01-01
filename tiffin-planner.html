@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Tiffin Box Planner</title>
+<style>
+body{font-family:Arial;background:#fff3e0;text-align:center;padding:20px}
+h1{color:#e65100}
+button{background:#e65100;color:white;border:none;padding:12px 20px;border-radius:20px;font-size:16px;cursor:pointer;margin:5px}
+.card{background:white;margin:10px auto;padding:15px;max-width:400px;border-radius:15px;box-shadow:0 2px 8px #ccc;text-align:left}
+select{padding:10px;border-radius:10px;font-size:16px}
+</style>
+</head>
+<body>
+<h1>🍱 Tiffin Box Planner</h1>
+<p>7 days lunch plan. No dish will repeat!</p>
+
+<select id="type">
+<option value="veg">Veg Only</option>
+<option value="nonveg">Veg + Non-Veg</option>
+</select>
+<button onclick="makePlan()">Make My 7 Days Plan</button>
+<div id="result"></div>
+
+<script>
+let vegDishes=[
+{name:"Lemon Rice",items:"Rice, Lemon, Peanuts"},
+{name:"Veg Pulao",items:"Rice, Carrot, Beans"},
+{name:"Chapati + Aloo Sabzi",items:"Wheat Flour, Potato"},
+{name:"Idli + Chutney",items:"Idli Batter, Coconut"},
+{name:"Tomato Rice",items:"Rice, Tomato, Onion"},
+{name:"Curd Rice",items:"Rice, Curd, Pomegranate"},
+{name:"Poha",items:"Poha, Onion, Peanuts"},
+{name:"Upma",items:"Rava, Onion, Carrot"},
+{name:"Veg Biryani",items:"Rice, Mixed Veg"},
+{name:"Paratha + Pickle",items:"Wheat Flour, Pickle"}
+];
+
+let nonVegDishes=[
+{name:"Chicken Biryani",items:"Rice, Chicken, Biryani Masala"},
+{name:"Egg Curry + Rice",items:"Egg, Onion, Tomato, Rice"},
+{name:"Fish Curry + Rice",items:"Fish, Tamarind, Spices"}
+];
+
+let days=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+
+function makePlan(){
+let type=document.getElementById("type").value;
+let allDishes = type==="veg" ? vegDishes : [...vegDishes,...nonVegDishes];
+let shuffled=[...allDishes].sort(()=>Math.random()-0.5);
+let html="";
+for(let i=0;i<7;i++){
+html+=`<div class="card"><b>${days[i]}</b><br>🍽️ ${shuffled[i].name}<br>🛒 Buy: ${shuffled[i].items}</div>`;
+}
+document.getElementById("result").innerHTML=html;
+}
+</script>
+</body>
+</html>
